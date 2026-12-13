@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ローグ移植版 — Rogue 5.4.4 とローグ・クローンII</title>
-<meta name="description" content="Rogue 5.4.4 とローグ・クローンII を、PC-8801・X68000・Raspberry Pi で遊べるようにした移植版のまとめページです。">
+<title>ローグ移植版 — Rogue 5.2・5.4.4 とローグ・クローンII</title>
+<meta name="description" content="Rogue 5.2・5.4.4 とローグ・クローンII を、PC-8801・X68000・Raspberry Pi で遊べるようにした移植版のまとめページです。">
 <meta property="og:title" content="ローグ移植版 | yagennankoz の工作室">
-<meta property="og:description" content="Rogue 5.4.4 とローグ・クローンII を PC-8801・X68000・Raspberry Pi で遊べるようにした移植版">
+<meta property="og:description" content="Rogue 5.2・5.4.4 とローグ・クローンII を PC-8801・X68000・Raspberry Pi で遊べるようにした移植版">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yagennankoz.github.io/rogue/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d211f'/%3E%3Ctext x='8' y='12.5' font-family='monospace' font-size='12' font-weight='bold' text-anchor='middle' fill='%23e8c35a'%3E@%3C/text%3E%3C/svg%3E">
@@ -205,7 +205,7 @@
 <header class="hero">
   <div class="wrap">
     <h1>ローグ移植版</h1>
-    <p class="lead">地下深くのダンジョンにもぐり、魔除けを持ち帰るダンジョン RPG「Rogue」。本家の Rogue 5.4.4 と、それを再現した「ローグ・クローンII」を、PC-8801・X68000・Raspberry Pi で遊べるようにしました。</p>
+    <p class="lead">地下深くのダンジョンにもぐり、魔除けを持ち帰るダンジョン RPG「Rogue」。本家の Rogue 5.2・5.4.4 と、それを再現した「ローグ・クローンII」を、PC-8801・X68000・Raspberry Pi で遊べるようにしました。</p>
 <pre class="screen" aria-label="ゲーム画面のイメージ">
 <span class="w">     -----------+--</span>
 <span class="w">     |</span>.....<span class="i">!</span>.......<span class="w">|</span>
@@ -226,7 +226,7 @@
     <ul>
       <li><a href="#about">どんなゲーム？</a></li>
       <li><a href="#list">移植版の一覧</a></li>
-      <li><a href="#r544">Rogue 5.4.4</a></li>
+      <li><a href="#r544">本家 Rogue</a></li>
       <li><a href="#clone2">ローグ・クローンII</a></li>
       <li><a href="#lineage">系譜</a></li>
       <li><a href="#license">ライセンス</a></li>
@@ -243,7 +243,7 @@
       <p>ダンジョンは冒険のたびに作り直されるので、毎回ちがう地形、ちがうアイテム、ちがう怪物に出会えます。画面は文字だけで描かれ、ターン制で進むので、じっくり考えながら遊べます。</p>
       <p>このページでは、2 つの系統の移植版をまとめています。</p>
       <ul>
-        <li><strong>Rogue 5.4.4</strong> … 本家 Rogue の 5.4.4 系。</li>
+        <li><strong>本家 Rogue</strong> … 本家 Rogue の版。1982 年の 5.2 と、5.4.4 系の 2 つを移植しています。</li>
         <li><strong>ローグ・クローンII</strong> … Rogue を再現した「Rogue Clone」から受け継がれてきた版。日本で日本語化され、親しまれてきました。</li>
       </ul>
     </div>
@@ -258,6 +258,13 @@
             <tr><th>移植版</th><th>機種</th><th>元にした版</th><th>メッセージ</th><th>配布の形</th></tr>
           </thead>
           <tbody>
+            <tr>
+              <td><a href="#pc88-52">Rogue88n_52</a></td>
+              <td>PC-8801</td>
+              <td>Rogue 5.2（rogueforge/rogue5.2）</td>
+              <td>英語</td>
+              <td>ディスクイメージ（.d88）</td>
+            </tr>
             <tr>
               <td><a href="#pc88-544">Rogue88n_544</a></td>
               <td>PC-8801</td>
@@ -292,12 +299,47 @@
     </div>
   </section>
 
-  <!-- ===== Rogue 5.4.4 系 ===== -->
+  <!-- ===== 本家 Rogue 系（5.2・5.4.4） ===== -->
   <section id="r544">
     <div class="wrap">
-      <h2>Rogue 5.4.4 の移植版</h2>
-      <div class="family"><span class="family-label">本家 Rogue 5.4.4 系</span></div>
+      <h2>本家 Rogue の移植版</h2>
+      <div class="family"><span class="family-label">本家 Rogue 系</span></div>
       <div class="ports">
+
+        <article class="port" id="pc88-52">
+          <div class="head">
+            <h3>PC-8801 版 Rogue 5.2</h3>
+            <a class="repo" href="https://github.com/yagennankoz/Rogue88n_52">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              Rogue88n_52
+            </a>
+          </div>
+          <p class="muted" style="font-size:.92rem;margin:6px 0 0">Rogue 5.2（Berkeley, 1982）を PC-8801 に移植したものです。RogueForge の rogueforge/rogue5.2（4.1BSD に収録されたバイナリとバイト単位で一致するよう再構築されたソース）を土台に、ゲームの数値・仕様は Rogue 5.2 に準拠しています。</p>
+          <ul class="tags"><li>PC-8801</li></ul>
+
+          <h4>動作環境</h4>
+          <ul>
+            <li>PC-8801 シリーズ（ディスク版、allram 構成）</li>
+            <li>PC-8801 エミュレータでも遊べます</li>
+          </ul>
+
+          <h4>遊び方</h4>
+          <ul>
+            <li><code>Rogue88n_52.d88</code> をドライブ 1 に入れて起動します（起動には 25 秒ほどかかります）。</li>
+            <li><code>Who are you?</code> と聞かれたら名前を入力して始めます。何も入力せず RETURN を押すと既定の名前で始まります。</li>
+            <li><code>S</code> でゲームディスクにセーブ。次の起動時に続きから遊べます（リストアするとセーブは消えます）。</li>
+          </ul>
+
+          <h4>この移植版の特徴</h4>
+          <ul>
+            <li><code>o</code> でオプション画面。terse・jump・askme・passgo の切り替えや、既定の名前・果物をディスクに保存できます</li>
+            <li>Ctrl＋方向で、分かれ道やドアで止まる慎重なラン（この移植版で追加）</li>
+            <li>所持品の文字はアイテムごとに固定。アイテムを選ぶときに <code>*</code> で一覧から直接選べます</li>
+            <li>墓石の年は本体のカレンダ時計から読んで表示します</li>
+          </ul>
+
+          <a class="dl" href="https://github.com/yagennankoz/Rogue88n_52/releases/latest">ダウンロード（GitHub Releases）</a>
+        </article>
 
         <article class="port" id="pc88-544">
           <div class="head">
@@ -456,8 +498,13 @@ $ ./rogue mesg</pre>
       <div class="lineage-tree">
 
         <div>
-          <h3>本家 Rogue 5.4.4 系</h3>
+          <h3>本家 Rogue 系</h3>
           <ol class="lineage">
+            <li>
+              <span class="name">Rogue 5.2</span>
+              <span class="note">1982 年の版。4.1BSD に収録されました。</span>
+              <div class="branch"><strong>→ PC-8801 版</strong>（Rogue88n_52）は、RogueForge の rogueforge/rogue5.2（4.1BSD のバイナリとバイト単位で一致するよう再構築されたソース）を土台にしました。</div>
+            </li>
             <li>
               <span class="name">Rogue 5.4.4</span>
               <span class="note">本家 Rogue の 5.4 系の版。Nicholas J. Kisseberth 氏による改修（state.c・mdport.c など）が加わっています。</span>
@@ -516,7 +563,7 @@ $ ./rogue mesg</pre>
   <section id="license">
     <div class="wrap">
       <h2>ライセンス</h2>
-      <h3>Rogue 5.4.4 系（Rogue88n_544）</h3>
+      <h3>本家 Rogue 系（Rogue88n_52・Rogue88n_544）</h3>
       <p>ゲーム本体は BSD 3 条項ライセンスです。原作・土台・使用しているライブラリの著作権表示とライセンス条件は、配布物に同梱の <code>THIRD_PARTY_NOTICES</code> にまとめています。</p>
       <h3>ローグ・クローンII 系（Rogue88n_C2・RogueClone2X68k・RogueClone2Pi）</h3>
       <p>元になった「データ分離版ローグ・クローンII」と「ローグ・クローン２ 日本語版１.３」の条件に従います。詳しくは各リポジトリ・配布物に同梱しているドキュメント（Rogue88n_C2 の <code>LICENSE</code> と <code>rogueclone2s_docs/</code>、RogueClone2Pi の <code>COPYING</code>、RogueClone2X68k の <code>original_doc/</code>）をご覧ください。</p>
