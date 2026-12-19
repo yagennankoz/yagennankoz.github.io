@@ -266,6 +266,13 @@
               <td>ディスクイメージ（.d88）</td>
             </tr>
             <tr>
+              <td><a href="#x68k-52">Rogue52X68k</a></td>
+              <td>X68000</td>
+              <td>Rogue 5.2（rogueforge/rogue5.2）</td>
+              <td>日本語・英語</td>
+              <td>実行ファイル・ソースコード（.zip）</td>
+            </tr>
+            <tr>
               <td><a href="#pc88-544">Rogue88n_544</a></td>
               <td>PC-8801</td>
               <td>Rogue 5.4.4（fiorenzo1963/rogue）</td>
@@ -339,6 +346,42 @@
           </ul>
 
           <a class="dl" href="https://github.com/yagennankoz/Rogue88n_52/releases/latest">ダウンロード（GitHub Releases）</a>
+        </article>
+
+        <article class="port" id="x68k-52">
+          <div class="head">
+            <h3>X68000 版 Rogue 5.2</h3>
+            <a class="repo" href="https://github.com/yagennankoz/Rogue52X68k">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              Rogue52X68k
+            </a>
+          </div>
+          <p class="muted" style="font-size:.92rem;margin:6px 0 0">Rogue 5.2（Berkeley, 1982）を X68000 に移植したものです。RogueForge の rogueforge/rogue5.2 を土台に、Human68k の実行ファイル（<code>ROGUE52.X</code>）として動きます。</p>
+          <ul class="tags"><li>X68000</li></ul>
+
+          <h4>動作環境</h4>
+          <ul>
+            <li>X68000（10MHz・メモリ 1MB の標準構成を想定）、Human68k</li>
+            <li>エミュレータ XM6 で動作を確認しています</li>
+          </ul>
+
+          <h4>遊び方</h4>
+          <ul>
+            <li>zip の <code>bin/</code> にあるファイルを同じディレクトリに置き、<code>ROGUE52.X</code> を実行します。</li>
+            <li>日本語で遊ぶときは、<code>o</code> のオプション画面でメッセージファイルに <code>MESG_J.TXT</code> を指定します。</li>
+            <li><code>S</code> でセーブ。次の起動時に続きから遊べます（復元するとセーブは消えます）。</li>
+          </ul>
+
+          <h4>この移植版の特徴</h4>
+          <ul>
+            <li>メッセージを定義ファイル（<code>MESG_J.TXT</code>・<code>MESG_E.TXT</code>）に分け、日本語と英語を切り替えられます</li>
+            <li>配色を <code>COLOR.TXT</code> で変えられます。モノクロ表示にも切り替えられます</li>
+            <li>96×31 の wide モード。ダンジョンの部屋のグリッドも 4×4 に広がります</li>
+            <li>オプションは <code>ROGUE52.OPT</code> に保存され、次の起動時にも使われます</li>
+            <li>Shift／Ctrl＋方向でのラン、アイテムを選ぶときの <code>*</code> での一覧選択に対応しています</li>
+          </ul>
+
+          <a class="dl" href="https://github.com/yagennankoz/Rogue52X68k/releases/latest">ダウンロード（GitHub Releases）</a>
         </article>
 
         <article class="port" id="pc88-544">
@@ -504,6 +547,7 @@ $ ./rogue mesg</pre>
               <span class="name">Rogue 5.2</span>
               <span class="note">1982 年の版。4.1BSD に収録されました。</span>
               <div class="branch"><strong>→ PC-8801 版</strong>（Rogue88n_52）は、RogueForge の rogueforge/rogue5.2（4.1BSD のバイナリとバイト単位で一致するよう再構築されたソース）を土台にしました。</div>
+              <div class="branch"><strong>→ X68000 版</strong>（Rogue52X68k）も、同じ rogueforge/rogue5.2 を土台にしました。</div>
             </li>
             <li>
               <span class="name">Rogue 5.4.4</span>
@@ -563,8 +607,8 @@ $ ./rogue mesg</pre>
   <section id="license">
     <div class="wrap">
       <h2>ライセンス</h2>
-      <h3>本家 Rogue 系（Rogue88n_52・Rogue88n_544）</h3>
-      <p>ゲーム本体は BSD 3 条項ライセンスです。原作・土台・使用しているライブラリの著作権表示とライセンス条件は、配布物に同梱の <code>THIRD_PARTY_NOTICES</code> にまとめています。</p>
+      <h3>本家 Rogue 系（Rogue88n_52・Rogue52X68k・Rogue88n_544）</h3>
+      <p>ゲーム本体は BSD 3 条項ライセンスです。原作・土台・使用しているライブラリの著作権表示とライセンス条件は、配布物に同梱の <code>THIRD_PARTY_NOTICES</code>（Rogue52X68k は <code>THIRD_PARTY_NOTICES.md</code>）にまとめています。</p>
       <h3>ローグ・クローンII 系（Rogue88n_C2・RogueClone2X68k・RogueClone2Pi）</h3>
       <p>元になった「データ分離版ローグ・クローンII」と「ローグ・クローン２ 日本語版１.３」の条件に従います。詳しくは各リポジトリ・配布物に同梱しているドキュメント（Rogue88n_C2 の <code>LICENSE</code> と <code>rogueclone2s_docs/</code>、RogueClone2Pi の <code>COPYING</code>、RogueClone2X68k の <code>original_doc/</code>）をご覧ください。</p>
       <p class="muted">移植版についてのお問い合わせは、元の版の作者の方々ではなく、各リポジトリの Issue へお願いします。</p>
